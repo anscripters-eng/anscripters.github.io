@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AN Scripters — Marketing & Advertising Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --teal:    #1AACB0;
+      --orange:  #F47C20;
+      --green:   #5CB85C;
+      --navy:    #1A3A5C;
+      --cream:   #F5F0EB;
+      --white:   #FFFFFF;
+      --dark:    #111827;
+      --mid:     #6B7280;
+      --light:   #F9FAFB;
+      --border:  #E5E7EB;
+      --ff-display: 'Playfair Display', serif;
+      --ff-body:    'Inter', sans-serif;
+      --ff-ui:      'Space Grotesk', sans-serif;
+    }
+
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); color: var(--dark); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: var(--ff-display); font-size: 1.5rem; font-weight: 900;
+      color: var(--navy);
+    }
+    .nav-logo img {
+      height: 48px; 
+      border-radius: 8px;
+    }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      font-family: var(--ff-ui); font-size: 0.9rem; font-weight: 500;
+      color: var(--mid); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal); color: white !important;
+      padding: 0.5rem 1.25rem; border-radius: 50px;
+      font-weight: 600 !important; transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 75px; left: 0; right: 0;
+      background: white; padding: 1.5rem 5%; border-bottom: 1px solid var(--border);
+      z-index: 99; flex-direction: column; gap: 1rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--ff-ui); font-size: 1rem; color: var(--dark); padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh; display: flex; align-items: center;
+      background: var(--cream);
+      padding: 8rem 5% 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-shape {
+      position: absolute; right: -100px; top: -100px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,172,176,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg-shape2 {
+      position: absolute; left: -50px; bottom: -100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(244,124,32,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--ff-ui); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--teal);
+      background: rgba(26,172,176,0.1); padding: 0.35rem 0.9rem; border-radius: 50px;
+      margin-bottom: 1.25rem;
+    }
+    .hero-h1 {
+      font-family: var(--ff-display); font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900; line-height: 1.1; color: var(--navy);
+      margin-bottom: 1.25rem;
+    }
+    .hero-h1 em { font-style: normal; color: var(--teal); }
+    .hero-h1 .stroke {
+      -webkit-text-stroke: 2px var(--orange);
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.05rem; line-height: 1.7; color: var(--mid);
+      margin-bottom: 2rem; max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #0e8a8d);
+      color: white; padding: 0.85rem 2rem; border-radius: 50px;
+      font-family: var(--ff-ui); font-weight: 600; font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(26,172,176,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,172,176,0.45); }
+    .btn-outline {
+      border: 2px solid var(--navy); color: var(--navy);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-family: var(--ff-ui); font-weight: 600; font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--navy); color: white; }
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat .num {
+      font-family: var(--ff-display); font-size: 1.8rem; font-weight: 900; color: var(--navy);
+    }
+    .hero-stat .num span { color: var(--orange); }
+    .hero-stat .label { font-size: 0.78rem; color: var(--mid); margin-top: 0.1rem; }
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .hero-card {
+      background: white; border-radius: 24px;
+      padding: 2.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      position: relative; max-width: 400px; width: 100%;
+    }
+    .hero-card-tag {
+      display: inline-block; background: var(--orange);
+      color: white; font-family: var(--ff-ui); font-size: 0.75rem; font-weight: 700;
+      padding: 0.3rem 0.8rem; border-radius: 50px; margin-bottom: 1rem;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .hero-card h3 {
+      font-family: var(--ff-display); font-size: 1.4rem; color: var(--navy); margin-bottom: 0.75rem;
+    }
+    .hero-card p { font-size: 0.9rem; color: var(--mid); line-height: 1.6; }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 5rem 5%; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      font-family: var(--ff-ui); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--ff-display); font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900; color: var(--navy); line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: normal; color: var(--orange); }
+    .section-sub {
+      font-size: 1rem; color: var(--mid); line-height: 1.7;
+      max-width: 600px; margin-bottom: 3rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: white; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .about-main-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #0d2845 100%);
+      border-radius: 24px; padding: 2.5rem; color: white; width: 100%;
+    }
+    .about-main-card h3 {
+      font-family: var(--ff-display); font-size: 1.6rem; margin-bottom: 1rem;
+    }
+    .about-main-card p { font-size: 0.9rem; line-height: 1.7; opacity: 0.85; }
+    .about-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(26,172,176,0.2); border: 1px solid rgba(26,172,176,0.4);
+      color: var(--teal); padding: 0.3rem 0.8rem; border-radius: 50px;
+      font-size: 0.78rem; font-family: var(--ff-ui); font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .about-items { display: flex; flex-direction: column; gap: 1.5rem; }
+    .about-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .about-icon {
+      width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .about-item h4 {
+      font-family: var(--ff-ui); font-size: 1rem; font-weight: 700; color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+    .about-item p { font-size: 0.88rem; color: var(--mid); line-height: 1.6; }
+
+    /* ─── SOLUTIONS ─── */
+    #solutions { background: var(--navy); color: white; }
+    #solutions .section-title { color: white; }
+    #solutions .section-sub { color: rgba(255,255,255,0.65); }
+    .solutions-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .solution-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 2rem; transition: background 0.2s, transform 0.2s;
+    }
+    .solution-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+    .sol-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.25rem;
+    }
+    .solution-card h3 {
+      font-family: var(--ff-ui); font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .solution-card p { font-size: 0.88rem; line-height: 1.65; opacity: 0.72; }
+
+    /* ─── OUR RISE (PROCESS) ─── */
+    #rise { background: var(--cream); }
+    .rise-timeline {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .rise-item {
+      background: white; border-radius: 16px; padding: 1.75rem;
+      border-left: 4px solid;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .rise-item .rise-num {
+      font-family: var(--ff-display); font-size: 2.5rem; font-weight: 900;
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .rise-item h4 { font-family: var(--ff-ui); font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+    .rise-item p { font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--light); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start;
+    }
+    .contact-info h3 {
+      font-family: var(--ff-display); font-size: 1.6rem; color: var(--navy); margin-bottom: 1rem;
+    }
+    .contact-info p { font-size: 0.95rem; color: var(--mid); line-height: 1.7; margin-bottom: 1.75rem; }
+    .contact-detail {
+      display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;
+      font-family: var(--ff-ui); font-size: 0.9rem; color: var(--dark);
+    }
+    .contact-detail .icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(26,172,176,0.1); color: var(--teal);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .social-row { display: flex; gap: 0.75rem; margin-top: 1.75rem; }
+    .social-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--light); border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--mid); transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--teal); border-color: var(--teal); color: white; }
+    .contact-form { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: block; font-family: var(--ff-ui); font-size: 0.82rem; font-weight: 600; color: var(--dark); margin-bottom: 0.4rem; }
+    input, textarea, select {
+      width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--border);
+      border-radius: 10px; font-family: var(--ff-body); font-size: 0.9rem;
+      color: var(--dark); background: white; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,172,176,0.15);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--teal), #0e8a8d);
+      color: white; border: none; border-radius: 10px; cursor: pointer;
+      font-family: var(--ff-ui); font-size: 1rem; font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,172,176,0.4); }
+    .form-success {
+      display: none; text-align: center; padding: 2rem;
+      font-family: var(--ff-ui); color: var(--teal); font-size: 1rem; font-weight: 600;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.65);
+      padding: 3rem 5% 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo img { height: 40px; border-radius: 6px; }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--teal); }
+    .footer-copy { width: 100%; text-align: center; font-size: 0.8rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-visual { order: -1; }
+      .solutions-grid { grid-template-columns: 1fr 1fr; }
+      .rise-timeline { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .solutions-grid, .rise-timeline { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { flex-wrap: wrap; gap: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="logo.jpg" alt="AN Scripters Advertising Agency">
+  </div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#solutions">Services</a>
+    <a href="#rise">Process</a>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#solutions" onclick="closeMenu()">Services</a>
+  <a href="#rise" onclick="closeMenu()">Process</a>
+  <a href="#contact" onclick="closeMenu()">Book a Call</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="home">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-shape2"></div>
+  <div class="hero-inner">
+    <div class="hero-content reveal">
+      <div class="hero-eyebrow">✦ Creative Strategy · Content Production · Brand Growth</div>
+      <h1 class="hero-h1">
+        Your Dedicated <em>Growth</em><br>
+        <span class="stroke">Partner.</span>
+      </h1>
+      <p class="hero-sub">
+        We are a creative-first marketing and advertising agency combining storytelling, ad science, and business analysis to help brands grow strategically.
+      </p>
+      <div class="hero-actions">
+        <a href="#solutions" class="btn-primary">View Our Services</a>
+        <a href="#contact" class="btn-outline">Work With Us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">ROI<span>+</span></div>
+          <div class="label">Ad Science Based</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">All<span></span></div>
+          <div class="label">Content Formats</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">360<span>°</span></div>
+          <div class="label">Brand Growth</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card">
+        <div class="floating-badge">✦ Strategic Focus</div>
+        <div class="hero-card-tag">More Than Content</div>
+        <h3>We Solve Problems</h3>
+        <p>We don't just create content — we identify gaps, provide actionable solutions, and drive measurable growth through high-converting creatives.</p>
+        <div class="hero-card-dots">
+          <span style="background:var(--teal)"></span>
+          <span style="background:var(--orange)"></span>
+          <span style="background:var(--green)"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-main-card">
+          <div class="about-pill">✦ Who We Are</div>
+          <h3>We Are AN Scripters</h3>
+          <p>
+            AN Scripters is not just a content or ad agency — we are a growth partner. We focus on understanding your brand, identifying gaps, and providing actionable solutions backed by creative execution and performance marketing.
+          </p>
+          <div style="display:flex; gap:1rem; margin-top:2rem; flex-wrap:wrap;">
+            <div style="background:rgba(26,172,176,0.15); border-radius:12px; padding:1rem; flex:1; min-width:120px;">
+              <div style="font-family:var(--ff-display); font-size:1.6rem; font-weight:900; color:var(--teal);">Ads</div>
+              <div style="font-size:0.78rem; opacity:0.7; margin-top:0.2rem;">Ad Science & Execution</div>
+            </div>
+            <div style="background:rgba(244,124,32,0.15); border-radius:12px; padding:1rem; flex:1; min-width:120px;">
+              <div style="font-family:var(--ff-display); font-size:1.6rem; font-weight:900; color:var(--orange);">Story</div>
+              <div style="font-size:0.78rem; opacity:0.7; margin-top:0.2rem;">Content & Strategy</div>
+            </div>
+            <div style="background:rgba(92,184,92,0.15); border-radius:12px; padding:1rem; flex:1; min-width:120px;">
+              <div style="font-family:var(--ff-display); font-size:1.6rem; font-weight:900; color:var(--green);">Data</div>
+              <div style="font-size:0.78rem; opacity:0.7; margin-top:0.2rem;">Analysis & ROI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-eyebrow">Our Core Approach</div>
+        <h2 class="section-title">Before Execution, We <em>Analyze</em></h2>
+        <p class="section-sub">We believe that great content must be backed by a strong foundation of research and strategy.</p>
+        <div class="about-items">
+          <div class="about-item">
+            <div class="about-icon" style="background:rgba(26,172,176,0.12);">🔍</div>
+            <div>
+              <h4>Brand & Content Analysis</h4>
+              <p>We take a deep dive into your current positioning and existing content to see what's working and what isn't.</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon" style="background:rgba(244,124,32,0.12);">💡</div>
+            <div>
+              <h4>Identify Growth Gaps</h4>
+              <p>We pinpoint missed opportunities in your marketing funnel and provide clear, actionable solutions.</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon" style="background:rgba(92,184,92,0.12);">⚡</div>
+            <div>
+              <h4>High-Converting Execution</h4>
+              <p>Once the strategy is locked, we execute with high-converting creatives tailored to scale your brand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOLUTIONS / SERVICES ═══ -->
+<section id="solutions">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow" style="color:rgba(255,255,255,0.5)">Services We Provide</div>
+      <h2 class="section-title">Everything You Need to <em>Scale</em></h2>
+      <p class="section-sub">Comprehensive solutions that merge aesthetic design with hardcore performance marketing.</p>
+    </div>
+    <div class="solutions-grid reveal">
+      <div class="solution-card">
+        <div class="sol-icon" style="background:rgba(26,172,176,0.2);">📢</div>
+        <h3>1. Advertising (Ad Science Based)</h3>
+        <p>Performance-driven creatives, UGC ads, and cinematic storytelling. We focus on conversion scripting and platform-specific strategies (Meta, Instagram).</p>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon" style="background:rgba(244,124,32,0.2);">📹</div>
+        <h3>2. Content Creation (All Formats)</h3>
+        <p>Reels, Shorts, carousels, and educational posts. We craft product storytelling and brand positioning content designed for high engagement.</p>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon" style="background:rgba(92,184,92,0.2);">🎨</div>
+        <h3>3. Branding & Design</h3>
+        <p>From initial logo design to complete brand identity and positioning. We ensure a consistent visual language for your brand across all touchpoints.</p>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon" style="background:rgba(255,255,255,0.1);">📈</div>
+        <h3>4. Meta Ads Management</h3>
+        <p>Full campaign setup, A/B testing, scaling, and audience targeting. We track performance continuously to optimize your ad spend and ROI.</p>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon" style="background:rgba(244,124,32,0.2);">📱</div>
+        <h3>5. Social Media Management</h3>
+        <p>End-to-end management for Instagram, Facebook, and LinkedIn. We handle content planning, scheduling, posting, and ongoing optimization.</p>
+      </div>
+      <div class="solution-card" style="border-color:rgba(26,172,176,0.3);">
+        <div class="sol-icon" style="background:rgba(26,172,176,0.2);">🔬</div>
+        <h3>6. Analysis & Growth Solutions</h3>
+        <p>Our key differentiator. In-depth analysis of your current ads, identifying low conversions, competitor insights, and practical steps to improve brand perception.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="rise">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Our Process</div>
+      <h2 class="section-title">How We Build <em>Success</em></h2>
+      <p class="section-sub">A calculated, repeatable process for delivering measurable brand growth.</p>
+    </div>
+    <div class="rise-timeline reveal">
+      <div class="rise-item" style="border-color:var(--teal)">
+        <div class="rise-num" style="color:var(--teal)">1</div>
+        <h4>Understand</h4>
+        <p>We analyze your brand, your target market, and existing competitor positioning to find gaps.</p>
+      </div>
+      <div class="rise-item" style="border-color:var(--orange)">
+        <div class="rise-num" style="color:var(--orange)">2</div>
+        <h4>Plan</h4>
+        <p>We develop clear, actionable strategies covering ad science, scripting, and content schedules.</p>
+      </div>
+      <div class="rise-item" style="border-color:var(--green)">
+        <div class="rise-num" style="color:var(--green)">3</div>
+        <h4>Create</h4>
+        <p>Our studio produces high-converting visual assets, storytelling videos, and cohesive designs.</p>
+      </div>
+      <div class="rise-item" style="border-color:var(--navy)">
+        <div class="rise-num" style="color:var(--navy)">4</div>
+        <h4>Improve</h4>
+        <p>We launch, track ROI, test audiences, and continuously iterate to maximize your growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Contact Us</div>
+      <h2 class="section-title">Let's Explore How We Can <em>Help Scale Your Brand</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Get In Touch</h3>
+        <p>We would love to understand your current goals and explore how we can help scale your brand. Send us a message and we'll respond within 24 hours.</p>
+        <div class="contact-detail">
+          <div class="icon">📧</div>
+          <span>hello@anscripters.com</span>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">📍</div>
+          <span>Available Worldwide — Remote First</span>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">⏱️</div>
+          <span>Response within 24 hours</span>
+        </div>
+        <div class="social-row">
+          <a href="#" class="social-btn" title="Instagram">📸</a>
+          <a href="#" class="social-btn" title="Facebook">📘</a>
+          <a href="#" class="social-btn" title="LinkedIn">💼</a>
+        </div>
+      </div>
+      <div class="contact-form reveal" id="contactForm">
+        <div id="formContent">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Your first name" />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Your last name" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@yourbrand.com" />
+          </div>
+          <div class="form-group">
+            <label for="service">What Do You Need?</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>Advertising & Ad Creatives</option>
+              <option>Content Creation (Reels/Shorts)</option>
+              <option>Branding & Logo Design</option>
+              <option>Meta Ads Management</option>
+              <option>Social Media Management</option>
+              <option>Analysis & Growth Solutions</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Us About Your Goals</label>
+            <textarea id="message" placeholder="Where is your brand currently, and where do you want to be?"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send Message →</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          ✅ Message sent! We'll be in touch within 24 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+        <img src="logo.jpg" alt="AN Scripters Advertising Agency">
+    </div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#solutions">Services</a>
+      <a href="#rise">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2024 Neetesh Bhargava | AN Scripters. All rights reserved. — Growth Partner & Advertising Agency.</p>
+  </div>
+</footer>
+
+<script>
+  // ── NAV SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── MOBILE MENU ──
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+  function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── CONTACT FORM ──
+  function submitForm() {
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    if (!email || !message) { alert('Please fill in your email and message.'); return; }
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>
